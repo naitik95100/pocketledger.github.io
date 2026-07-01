@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Ledger - Skeuomorphic Finance Organizer</title>
+    <!-- Tailwind CSS for layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Caveat (Handwriting), and Share Tech Mono (LCD) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Space+Grotesk:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                        hand: ['Caveat', 'cursive']
+                    },
+                    colors: {
+                        cyberGreen: '#00ff66',
+                        cyberPink: '#ff007f',
+                        cyberYellow: '#ffff00',
+                        cyberCyan: '#00f0ff',
+                        cyberOrange: '#ff6b00',
+                        cyberPurple: '#bc34fa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark Metallic / Carbon Fiber Desk Surface Background */
+        body {
+            background-color: #0b0c10;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(31, 41, 55, 0.4), transparent),
+                linear-gradient(45deg, #0f1115 25%, transparent 25%), 
+                linear-gradient(-45deg, #0f1115 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #0f1115 75%), 
+                linear-gradient(-45deg, transparent 75%, #0f1115 75%);
+            background-size: 100% 100%, 40px 40px, 40px 40px, 40px 40px, 40px 40px;
+            color: #f7fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 3D Skeuomorphic Outer Bezel Shadow */
+        .console-outer {
+            box-shadow: 
+                0 25px 60px -10px rgba(0, 0, 0, 0.95),
+                0 15px 30px -15px rgba(0, 0, 0, 1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.8);
+            border: 1px solid #1f242d;
+            background: linear-gradient(135deg, #14161d 0%, #0c0d12 100%);
+        }
+
+        /* 3D Tactile Hard-Plastic Keys */
+        .tactile-btn {
+            background: linear-gradient(to bottom, #2d3139 0%, #1a1c23 100%);
+            border: 1px solid #0a0b0d;
+            border-top-color: #4f5666;
+            box-shadow: 
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.15),
+                0 1px 1px rgba(0, 0, 0, 0.5),
+                0 4px 6px -1px rgba(0, 0, 0, 0.8);
+            color: #e2e8f0;
+            text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.9);
+            transition: all 0.08s ease-in-out;
+        }
+        .tactile-btn:hover {
+            background: linear-gradient(to bottom, #353b45 0%, #1f222b 100%);
+            border-top-color: #5c6475;
+        }
+        .tactile-btn:active {
+            transform: translateY(2.5px);
+            box-shadow: 
+                inset 0 3px 5px rgba(0, 0, 0, 0.95),
+                0 1px 0px rgba(255, 255, 255, 0.05);
+            background: linear-gradient(to bottom, #15171d 0%, #20242d 100%);
+            border-top-color: #101114;
+        }
+
+        /* Accent-glowing tactile keys */
+        .tactile-btn-neon {
+            background: linear-gradient(to bottom, #10b981 0%, #047857 100%);
+            border-top-color: #34d399;
+            color: #022c22;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+        .tactile-btn-neon:hover {
+            background: linear-gradient(to bottom, #059669 0%, #065f46 100%);
+        }
+        .tactile-btn-neon:active {
+            transform: translateY(2.5px);
+            box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.95);
+        }
+
+        .tactile-btn-pink {
+            background: linear-gradient(to bottom, #ec4899 0%, #be185d 100%);
+            border-top-color: #f472b6;
+            color: #fdf2f8;
+            text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.6);
+        }
+        .tactile-btn-pink:hover {
+            background: linear-gradient(to bottom, #db2777 0%, #9d174d 100%);
+        }
+        .tactile-btn-pink:active {
+            transform: translateY(2.5px);
+            box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Realistic Beveling & Machine Screws */
+        .machine-bevel {
+            background: linear-gradient(135deg, #222630 0%, #15181f 50%, #0d0f14 100%);
+            border: 2px solid #2d3341;
+            border-right-color: #11141a;
+            border-bottom-color: #0c0e12;
+            box-shadow: 
+                inset 0 1.5px 0.5px rgba(255, 255, 255, 0.15),
+                0 6px 15px -3px rgba(0,0,0,0.8);
+        }
+
+        .*****-head {
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #5a6475 0%, #262c37 100%);
+            border-radius: 50%;
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.4), 
+                0 2px 2px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        .*****-head::after {
+            content: '';
+            position: absolute;
+            width: 7px;
+            height: 1.5px;
+            background: #0f1217;
+            top: 4px;
+            left: 1.5px;
+            transform: rotate(35deg);
+            box-shadow: inset 0 0.5px 0.5px rgba(255,255,255,0.1);
+        }
+
+        /* Glass CRT / LCD Screens */
+        .crt-glass {
+            background-color: #070c08;
+            background-image: 
+                radial-gradient(ellipse at center, #0e2214 0%, #020603 100%),
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+                linear-gradient(90deg, rgba(0, 255, 100, 0.03), rgba(0, 0, 0, 0.05), rgba(0, 240, 255, 0.03));
+            background-size: 100% 100%, 100% 4px, 6px 100%;
+            border: 3px solid #14171e;
+            border-bottom-color: #2e3544;
+            border-right-color: #2e3544;
+            box-shadow: 
+                inset 0 6px 12px rgba(0, 0, 0, 0.95),
+                inset 0 1px 3px rgba(0, 0, 0, 1),
+                0 2px 3px rgba(255,255,255,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glossy diagonal reflection overlay on displays */
+        .crt-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            transform: skewY(-8deg);
+            transform-origin: top left;
+        }
+
+        /* Carbon Ruled Notepad Paper Sheet */
+        .carbon-notepad {
+            background-color: #12141a;
+            background-image: 
+                radial-gradient(circle at 20px 20px, #1a1f29 2px, transparent 0),
+                linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 36px;
+            border: 1px solid #1e2430;
+            box-shadow: 
+                3px 3px 0px #0a0b0e,
+                6px 6px 0px #040506,
+                0 15px 30px rgba(0,0,0,0.9);
+            position: relative;
+        }
+
+        /* Holographic Notebook Margin */
+        .carbon-notepad::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 55px;
+            width: 2px;
+            background-color: rgba(255, 0, 127, 0.35);
+            box-shadow: 0 0 4px rgba(255, 0, 127, 0.2);
+        }
+
+        /* Heavy Notebook Spiral Binder Rings */
+        .binder-rings {
+            position: absolute;
+            top: -24px;
+            left: 10%;
+            right: 10%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+        }
+        .spiral-loop {
+            width: 14px;
+            height: 38px;
+            background: linear-gradient(90deg, #2d3341 0%, #6e798e 45%, #ffffff 55%, #181b22 100%);
+            border-radius: 6px;
+            box-shadow: 
+                0 6px 10px rgba(0, 0, 0, 0.9),
+                inset 0 1px 1px rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Custom scrollbar to blend in with obsidian dashboard */
+        .custom-scroll::-webkit-scrollbar {
+            width: 12px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #06080b;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.9);
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #353a47, #1b1e25);
+            border: 2px solid #06080b;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #454c5e, #272c37);
+        }
+
+        /* Glowing LED Status Indicator light */
+        .status-led {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1.5px solid #0c0d12;
+            box-shadow: 
+                0 0 8px currentColor,
+                inset 0 1.5px 1px rgba(255,255,255,0.4);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Inputs - sunken depth */
+        .sunken-input {
+            background: #090b0e;
+            border: 1px solid #1c212a;
+            border-top-color: #040506;
+            border-left-color: #040506;
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.95),
+                0 1px 0 rgba(255,255,255,0.05);
+        }
+        .sunken-input:focus {
+            border-color: #00f0ff;
+            outline: none;
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.95),
+                0 0 6px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Paper ink signature */
+        .paper-signature {
+            font-family: 'Caveat', cursive;
+            color: rgba(0, 240, 255, 0.65);
+            text-shadow: none;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5 md:p-8 min-h-screen flex items-center justify-center">
+
+    <!-- Toast Overlay -->
+    <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 rounded-xl px-6 py-4 font-bold text-center hidden machine-bevel text-white border border-zinc-600 shadow-2xl max-w-sm w-full">
+        <div class="flex items-center gap-3">
+            <span class="status-led text-cyberPink bg-cyberPink"></span>
+            <span id="toast-message" class="text-sm tracking-wide font-medium"></span>
+        </div>
+    </div>
+
+    <!-- MAIN CONSOLE PANEL -->
+    <div class="w-full max-w-7xl console-outer rounded-3xl p-4 sm:p-6 md:p-8 relative">
+        
+        <!-- TOP DECK SCREWS -->
+        <div class="absolute top-4 left-4 *****-head"></div>
+        <div class="absolute top-4 right-4 *****-head"></div>
+        <div class="absolute bottom-4 left-4 *****-head"></div>
+        <div class="absolute bottom-4 right-4 *****-head"></div>
+
+        <!-- HEADER SECTION -->
+        <header class="machine-bevel rounded-2xl p-4 sm:p-6 mb-8 flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden">
+            <!-- Background carbon weave -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none"></div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Retro power indicator badge -->
+                <div class="flex flex-col items-center justify-center bg-black/60 px-3 py-2 rounded-lg border border-zinc-800">
+                    <span class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">POWER</span>
+                    <span id="power-led" class="status-led text-cyberGreen bg-cyberGreen"></span>
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tighter text-white flex items-center gap-2">
+                        POCKET <span class="text-cyberCyan">LEDGER</span>
+                    </h1>
+                    <p class="text-zinc-400 text-xs sm:text-sm font-medium">Skeuomorphic Analog-Digital Budget Snapshot</p>
+                </div>
+            </div>
+            
+            <!-- Quick System Utilities -->
+            <div class="flex flex-wrap gap-2.5 w-full md:w-auto justify-end">
+                <button onclick="exportToCSV()" class="tactile-btn py-2 px-4 rounded-lg text-xs font-bold flex items-center gap-2">
+                    📥 EXPORT CSV
+                </button>
+                <button onclick="triggerImport()" class="tactile-btn py-2 px-4 rounded-lg text-xs font-bold flex items-center gap-2">
+                    📤 IMPORT JSON
+                </button>
+                <input type="file" id="import-file" class="hidden" accept=".json" onchange="importJSON(event)">
+                <button onclick="clearData()" class="tactile-btn-pink py-2 px-4 rounded-lg text-xs font-bold">
+                    💀 RESET DIARY
+                </button>
+            </div>
+        </header>
+
+        <!-- ANALOG SYSTEM SCREENS (STATS PANEL) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            
+            <!-- LCD screen 1: TOTAL SPENT -->
+            <div class="crt-glass rounded-xl p-5 flex flex-col justify-between h-32">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">TOTAL EXPENDITURE</span>
+                    <span class="status-led text-cyberGreen bg-cyberGreen"></span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-extrabold font-mono text-cyberGreen mt-2 tracking-tight" id="stat-total">₹0</div>
+                <div class="text-[10px] text-zinc-400 font-mono" id="stat-count">0 items in registry</div>
+            </div>
+            
+            <!-- LCD screen 2: MONTHLY BUDGET -->
+            <div class="crt-glass rounded-xl p-5 flex flex-col justify-between h-32">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">MONTHLY THRESHOLD</span>
+                    <button onclick="openBudgetModal()" class="text-[9px] bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded hover:bg-zinc-700 font-mono uppercase">EDIT</button>
+                </div>
+                <div class="text-3xl sm:text-4xl font-extrabold font-mono text-cyberCyan mt-2" id="stat-budget">₹15,000</div>
+                <!-- Mini LED dynamic indicator bar -->
+                <div class="w-full bg-black/80 h-2.5 rounded-full border border-zinc-900 overflow-hidden relative">
+                    <div id="budget-progress" class="bg-cyberCyan h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- LCD screen 3: SPENDING LEAK -->
+            <div class="crt-glass rounded-xl p-5 flex flex-col justify-between h-32">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">CRITICAL MONEY LEAK</span>
+                    <span class="status-led text-cyberYellow bg-cyberYellow"></span>
+                </div>
+                <div class="text-2xl font-extrabold text-cyberYellow truncate mt-1" id="stat-top-leak">No Leak Analyzed</div>
+                <div class="text-[10px] text-zinc-400 font-medium truncate" id="stat-top-leak-desc">Add spending data</div>
+            </div>
+
+            <!-- LCD screen 4: BURN RATE -->
+            <div class="crt-glass rounded-xl p-5 flex flex-col justify-between h-32">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">DAILY BURN VELOCITY</span>
+                    <span class="status-led text-cyberPurple bg-cyberPurple"></span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-cyberPurple mt-2" id="stat-daily">₹0 / day</div>
+                <div class="text-[10px] text-zinc-400 font-mono">Normalized spend speed</div>
+            </div>
+        </div>
+
+        <!-- MAIN DECK CONTENT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN: CONTROLLER & UTILITIES PANEL (5 COLS) -->
+            <div class="lg:col-span-5 space-y-8">
+                
+                <!-- INPUT INSTRUMENT CABINET -->
+                <section class="machine-bevel rounded-2xl p-6 relative">
+                    <div class="absolute top-2 right-4 text-[9px] font-bold text-zinc-500 uppercase tracking-widest">INPUT CONSOLE</div>
+                    <h2 class="text-xl font-extrabold text-zinc-100 tracking-tight uppercase mb-5 flex items-center gap-2">
+                        <span class="w-2.5 h-4 bg-cyberGreen inline-block rounded-sm shadow-[0_0_8px_#00ff66]"></span> 
+                        LOG EXPENDITURE
+                    </h2>
+
+                    <form id="expense-form" onsubmit="addExpense(event)" class="space-y-4">
+                        <!-- Amount Field -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-400">Transaction Value (₹) *</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-xl font-bold text-zinc-500 font-mono">₹</span>
+                                <input type="number" id="exp-amount" required min="1" placeholder="0.00" 
+                                    class="w-full pl-9 pr-4 py-3 rounded-xl sunken-input text-xl font-extrabold font-mono text-white">
+                            </div>
+                            <!-- Quick add keys -->
+                            <div class="flex gap-2 mt-2 flex-wrap">
+                                <button type="button" onclick="adjustAmount(100)" class="tactile-btn text-xs font-mono px-3 py-1.5 rounded-lg">+100</button>
+                                <button type="button" onclick="adjustAmount(500)" class="tactile-btn text-xs font-mono px-3 py-1.5 rounded-lg">+500</button>
+                                <button type="button" onclick="adjustAmount(1000)" class="tactile-btn text-xs font-mono px-3 py-1.5 rounded-lg">+1k</button>
+                                <button type="button" onclick="clearAmount()" class="tactile-btn text-xs font-mono px-3 py-1.5 rounded-lg text-cyberPink">CLR</button>
+                            </div>
+                        </div>
+
+                        <!-- Category Selector -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Allocated Pool *</label>
+                                <button type="button" onclick="openCategoryModal()" class="text-xs text-cyberCyan underline font-semibold hover:text-white">Custom Category</button>
+                            </div>
+                            <select id="exp-category" required
+                                class="w-full p-3 rounded-xl sunken-input font-bold text-sm text-white">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-400">Registry Note / Description</label>
+                            <input type="text" id="exp-description" placeholder="e.g. Weekly grocery bills, taxi fare" 
+                                class="w-full p-3 rounded-xl sunken-input font-medium text-sm text-white">
+                        </div>
+
+                        <!-- Date Selection -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1 text-zinc-400">Timestamp</label>
+                            <input type="date" id="exp-date"
+                                class="w-full p-3 rounded-xl sunken-input font-bold font-mono text-sm text-white">
+                        </div>
+
+                        <!-- Log Trigger Button -->
+                        <button type="submit" 
+                            class="w-full tactile-btn-neon font-black text-sm py-4 rounded-xl tracking-widest uppercase mt-4">
+                            ⚡ RECORD TRANSACTION
+                        </button>
+                    </form>
+                </section>
+
+                <!-- TIP OF THE DAY -->
+                <div class="machine-bevel rounded-xl p-5">
+                    <h4 class="text-cyberPurple font-extrabold text-xs uppercase tracking-widest mb-1.5">💡 HEURISTIC ADVICE</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        To systematically decrease financial leaks, categorize every small cash expense. Small daily beverages or snacks can collectively accumulate into an oversized monthly sinkhole. Use the custom category panel to match your lifestyle patterns!
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: ANALOG SUMMARY & LEDGER SHEET (7 COLS) -->
+            <div class="lg:col-span-7 space-y-8">
+                
+                <!-- VISUALIZATION CABINET -->
+                <section class="machine-bevel rounded-2xl p-5 relative">
+                    <div class="absolute top-2 right-4 text-[9px] font-bold text-zinc-500 uppercase tracking-widest">ANALOG SIGNAL PLOTTER</div>
+                    
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5 border-b border-zinc-800 pb-3">
+                        <h2 class="text-xl font-extrabold text-zinc-100 tracking-tight uppercase">📈 SNAPSHOT GRAPHICS</h2>
+                        
+                        <!-- Toggle Buttons -->
+                        <div class="flex bg-black/60 rounded-lg p-1 border border-zinc-800">
+                            <button id="btn-chart-donut" onclick="switchChart('donut')" class="px-3 py-1 rounded font-bold text-xs bg-zinc-800 text-white transition-colors">
+                                PIE SPINS
+                            </button>
+                            <button id="btn-chart-bar" onclick="switchChart('bar')" class="px-3 py-1 rounded font-bold text-xs text-zinc-400 hover:text-white transition-colors">
+                                COMPARISON BARS
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chart Frame -->
+                    <div id="chart-stage" class="min-h-[260px] flex items-center justify-center p-4 rounded-xl crt-glass relative">
+                        
+                        <!-- Donut Graphic View -->
+                        <div id="donut-chart-view" class="w-full flex flex-col md:flex-row items-center justify-around gap-6">
+                            <div class="relative w-44 h-44 flex-shrink-0" id="svg-donut-wrapper"></div>
+                            <div class="flex-1 w-full space-y-2 max-h-48 overflow-y-auto pr-1 custom-scroll" id="donut-legend"></div>
+                        </div>
+
+                        <!-- Bar Graphic View -->
+                        <div id="bar-chart-view" class="w-full hidden p-3 flex flex-col justify-end min-h-[220px]">
+                            <div class="w-full h-40 flex items-end gap-3 justify-around" id="svg-bar-wrapper"></div>
+                            <div class="w-full h-0.5 bg-zinc-800 mt-2"></div>
+                            <div class="w-full flex justify-around text-[10px] font-mono pt-2 text-zinc-500" id="bar-labels"></div>
+                        </div>
+
+                        <!-- Empty Display Override -->
+                        <div id="chart-empty-state" class="absolute inset-0 bg-black/90 flex flex-col items-center justify-center p-6 text-center z-10 hidden">
+                            <div class="text-3xl mb-2">📡</div>
+                            <h3 class="text-sm font-bold uppercase text-zinc-400">NO SIGNAL DETECTED</h3>
+                            <p class="text-[10px] text-zinc-500 max-w-xs mt-1">Populate the registry with transactions to activate active chart frequencies.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- THE PHYSICAL SPENDING DIARY (NOTEPAD BINDER) -->
+                <div class="relative pt-6">
+                    <!-- Spiral rings overlay -->
+                    <div class="binder-rings">
+                        <div class="spiral-loop"></div>
+                        <div class="spiral-loop"></div>
+                        <div class="spiral-loop"></div>
+                        <div class="spiral-loop"></div>
+                        <div class="spiral-loop"></div>
+                        <div class="spiral-loop"></div>
+                        <div class="spiral-loop"></div>
+                    </div>
+                    
+                    <section class="carbon-notepad rounded-xl p-6 pt-10">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-zinc-800/60 pb-3">
+                            <h2 class="text-2xl font-bold tracking-tight uppercase text-cyberCyan pl-4">📝 Registry Log</h2>
+                            
+                            <!-- Filter & Sorting Widgets -->
+                            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                                <input type="text" id="search-diary" oninput="render()" placeholder="Search registry..." 
+                                    class="bg-black/80 text-zinc-300 border border-zinc-800 text-xs font-medium px-2 py-1 rounded focus:outline-none focus:border-cyberCyan w-28">
+                                
+                                <select id="filter-category" onchange="render()" 
+                                    class="bg-black/80 text-zinc-300 border border-zinc-800 text-xs font-bold px-2 py-1 rounded">
+                                    <option value="ALL">ALL CATEGORIES</option>
+                                </select>
+
+                                <select id="sort-diary" onchange="render()" 
+                                    class="bg-black/80 text-zinc-300 border border-zinc-800 text-xs font-bold px-2 py-1 rounded">
+                                    <option value="date-desc">LATEST</option>
+                                    <option value="date-asc">OLDEST</option>
+                                    <option value="amount-desc">HIGH SPEND</option>
+                                    <option value="amount-asc">LOW SPEND</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Notebook List Scroll -->
+                        <div class="space-y-1.5 max-h-[340px] overflow-y-auto pr-1 custom-scroll" id="diary-list">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+
+                        <!-- Footer calculations -->
+                        <div class="mt-4 pt-4 border-t border-zinc-800/80 flex justify-between items-center text-xs font-bold text-zinc-400 pl-4">
+                            <span>REGISTRY ITEMS: <span id="filtered-count" class="text-cyberCyan">0</span> / <span id="total-count" class="text-white">0</span></span>
+                            <span>FILTERED TOTAL: <span id="filtered-sum" class="text-cyberCyan font-mono">₹0</span></span>
+                        </div>
+
+                        <!-- Notebook realistic signature -->
+                        <div class="text-right mt-6 pr-4">
+                            <span class="paper-signature text-xl">Signed Pocket Ledger Console</span>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- BUDGET RE-CALIBRATION MODAL -->
+    <div id="budget-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-zinc-900 border-2 border-zinc-700 max-w-sm w-full p-6 rounded-2xl shadow-2xl relative">
+            <h3 class="text-xl font-bold text-cyberCyan mb-2 uppercase">🔧 ADJUST BUDGET LIMIT</h3>
+            <p class="text-xs text-zinc-400 mb-4">Set your monthly limit bounds. Over-budget states will trigger warning alerts.</p>
+            
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">BUDGET THRESHOLD (₹)</label>
+                <input type="number" id="budget-input" min="100" class="w-full p-3 rounded-xl sunken-input text-2xl font-extrabold font-mono text-white">
+            </div>
+
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeBudgetModal()" class="px-4 py-2 bg-zinc-800 text-zinc-300 rounded-lg text-xs font-bold">CANCEL</button>
+                <button onclick="saveBudget()" class="px-5 py-2 bg-cyberCyan text-black font-extrabold rounded-lg text-xs">CALIBRATE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CATEGORY CREATOR MODAL -->
+    <div id="category-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-zinc-900 border-2 border-zinc-700 max-w-md w-full p-6 rounded-2xl shadow-2xl relative">
+            <h3 class="text-xl font-bold text-cyberPurple mb-2 uppercase">📂 NEW ALLOCATION POOL</h3>
+            <p class="text-xs text-zinc-400 mb-4 font-medium">Create specialized custom categories to fit your lifestyle needs.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">POOL NAME</label>
+                    <input type="text" id="cat-name-input" placeholder="e.g. Subscriptions, Hobbies, Tea" class="w-full p-3 rounded-xl sunken-input font-bold text-sm text-white">
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-1">EMOJI ICON</label>
+                    <div class="grid grid-cols-6 gap-2 mb-3">
+                        <button onclick="selectModalEmoji('🍛')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🍛</button>
+                        <button onclick="selectModalEmoji('🏠')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🏠</button>
+                        <button onclick="selectModalEmoji('🚕')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🚕</button>
+                        <button onclick="selectModalEmoji('🛍️')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🛍️</button>
+                        <button onclick="selectModalEmoji('⚡')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">⚡</button>
+                        <button onclick="selectModalEmoji('🍕')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🍕</button>
+                        <button onclick="selectModalEmoji('🎓')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🎓</button>
+                        <button onclick="selectModalEmoji('🎟️')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🎟️</button>
+                        <button onclick="selectModalEmoji('🐈')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🐈</button>
+                        <button onclick="selectModalEmoji('☕')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">☕</button>
+                        <button onclick="selectModalEmoji('💪')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">💪</button>
+                        <button onclick="selectModalEmoji('🎮')" class="bg-black border border-zinc-800 p-2 text-lg hover:border-zinc-500 rounded transition-colors">🎮</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="cat-emoji-input" placeholder="Custom Emoji" maxlength="4" class="w-1/4 p-2.5 rounded-lg sunken-input text-center text-lg text-white">
+                        <span class="text-[10px] text-zinc-500 self-center">Or write/paste any desired emoji.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 justify-end mt-6">
+                <button onclick="closeCategoryModal()" class="px-4 py-2 bg-zinc-800 text-zinc-300 rounded-lg text-xs font-bold">CANCEL</button>
+                <button onclick="saveCategory()" class="px-5 py-2 bg-cyberPurple text-white font-extrabold rounded-lg text-xs">CREATE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE LOGIC & STATE ENGINE -->
+    <script>
+        // High-contrast vibrant solid palette colors
+        const SOLID_PALETTE = [
+            '#00ff66', // cyberGreen
+            '#00f0ff', // cyberCyan
+            '#ff007f', // cyberPink
+            '#ffff00', // cyberYellow
+            '#bc34fa', // cyberPurple
+            '#ff6b00', // cyberOrange
+            '#e2e8f0', // White slate
+            '#a78bfa'  // Lavender
+        ];
+
+        // Standard setup categories
+        const INITIAL_CATEGORIES = [
+            { id: "food", name: "Food", emoji: "🍛", color: "#00ff66" },
+            { id: "rent", name: "Rent", emoji: "🏠", color: "#ff007f" },
+            { id: "travel", name: "Travel", emoji: "🚕", color: "#ffff00" },
+            { id: "shopping", name: "Shopping", emoji: "🛍️", color: "#00f0ff" },
+            { id: "bills", name: "Bills", emoji: "⚡", color: "#bc34fa" },
+            { id: "others", name: "Others", emoji: "🧩", color: "#ff6b00" }
+        ];
+
+        // Sample datasets
+        const DEMO_REGISTRY = [
+            { id: "reg-1", amount: 200, categoryId: "food", date: getCalculatedDate(-1), description: "Snacks & Cold Coffee" },
+            { id: "reg-2", amount: 5000, categoryId: "rent", date: getCalculatedDate(-5), description: "Monthly room rent" },
+            { id: "reg-3", amount: 300, categoryId: "travel", date: getCalculatedDate(-2), description: "Bus pass and auto-fare" },
+            { id: "reg-4", amount: 1200, categoryId: "shopping", date: getCalculatedDate(0), description: "Skeuomorphic UI Artbook" },
+            { id: "reg-5", amount: 400, categoryId: "bills", date: getCalculatedDate(-3), description: "Mobile internet recharge" }
+        ];
+
+        // State System
+        let state = {
+            expenses: [],
+            categories: [],
+            budget: 15000,
+            activeChartView: 'donut'
+        };
+
+        // Initialize Application Hook
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromStorage();
+            
+            // Auto date settings
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('exp-date').value = today;
+
+            render();
+        });
+
+        // Time helper
+        function getCalculatedDate(daysOffset) {
+            const temp = new Date();
+            temp.setDate(temp.getDate() + daysOffset);
+            return temp.toISOString().split('T')[0];
+        }
+
+        // Local Storage Syncs
+        function loadFromStorage() {
+            try {
+                const storedExpenses = localStorage.getItem('pocket_expenses');
+                const storedCategories = localStorage.getItem('pocket_categories');
+                const storedBudget = localStorage.getItem('pocket_budget');
+                const storedView = localStorage.getItem('pocket_chart_view');
+
+                if (storedExpenses) {
+                    state.expenses = JSON.parse(storedExpenses);
+                } else {
+                    state.expenses = [...DEMO_REGISTRY];
+                }
+
+                if (storedCategories) {
+                    state.categories = JSON.parse(storedCategories);
+                } else {
+                    state.categories = [...INITIAL_CATEGORIES];
+                }
+
+                if (storedBudget) {
+                    state.budget = Number(storedBudget);
+                }
+
+                if (storedView) {
+                    state.activeChartView = storedView;
+                }
+            } catch (err) {
+                showToast("Hardware logic fault: re-aligning registry defaults.");
+                state.expenses = [...DEMO_REGISTRY];
+                state.categories = [...INITIAL_CATEGORIES];
+                state.budget = 15000;
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('pocket_expenses', JSON.stringify(state.expenses));
+            localStorage.setItem('pocket_categories', JSON.stringify(state.categories));
+            localStorage.setItem('pocket_budget', state.budget.toString());
+            localStorage.setItem('pocket_chart_view', state.activeChartView);
+        }
+
+        // Skeuomorphic Toast Notifications
+        function showToast(message) {
+            const box = document.getElementById('toast');
+            const msgSpan = document.getElementById('toast-message');
+            msgSpan.innerText = message;
+            box.classList.remove('hidden');
+
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3200);
+        }
+
+        // Quick input Adjustments
+        function adjustAmount(val) {
+            const input = document.getElementById('exp-amount');
+            const current = parseFloat(input.value) || 0;
+            input.value = current + val;
+        }
+
+        function clearAmount() {
+            document.getElementById('exp-amount').value = '';
+        }
+
+        // Dynamic Categories update list
+        function updateCategoryOptions() {
+            const formSelect = document.getElementById('exp-category');
+            const filterSelect = document.getElementById('filter-category');
+            
+            const prevFormVal = formSelect.value;
+            const prevFilterVal = filterSelect.value;
+
+            // Form options dropdown build
+            let formHTML = '';
+            state.categories.forEach(c => {
+                formHTML += `<option value="${c.id}">${c.emoji} ${c.name}</option>`;
+            });
+            formSelect.innerHTML = formHTML;
+            if (prevFormVal && state.categories.some(c => c.id === prevFormVal)) {
+                formSelect.value = prevFormVal;
+            }
+
+            // Filter options build
+            let filterHTML = '<option value="ALL">🌟 ALL CATEGORIES</option>';
+            state.categories.forEach(c => {
+                filterHTML += `<option value="${c.id}">${c.emoji} ${c.name.toUpperCase()}</option>`;
+            });
+            filterSelect.innerHTML = filterHTML;
+            filterSelect.value = prevFilterVal || "ALL";
+        }
+
+        // Log entry function
+        function addExpense(e) {
+            e.preventDefault();
+            const amtEl = document.getElementById('exp-amount');
+            const catEl = document.getElementById('exp-category');
+            const descEl = document.getElementById('exp-description');
+            const dateEl = document.getElementById('exp-date');
+
+            const amount = parseFloat(amtEl.value);
+            const categoryId = catEl.value;
+            const description = descEl.value.trim() || 'Log transaction';
+            const date = dateEl.value || new Date().toISOString().split('T')[0];
+
+            if (!amount || amount <= 0) {
+                showToast("Err: Enter real cash value!");
+                return;
+            }
+
+            const newId = 'tr-' + Date.now() + '-' + Math.floor(Math.random() * 100);
+            const entry = { id: newId, amount, categoryId, date, description };
+
+            state.expenses.unshift(entry);
+            saveToStorage();
+            render();
+
+            amtEl.value = '';
+            descEl.value = '';
+            showToast(`Logged: ₹${amount.toLocaleString('en-IN')}`);
+        }
+
+        // Wipe transaction
+        function deleteExpense(id) {
+            const index = state.expenses.findIndex(e => e.id === id);
+            if (index !== -1) {
+                const deletedAmount = state.expenses[index].amount;
+                state.expenses.splice(index, 1);
+                saveToStorage();
+                render();
+                showToast(`Erase successful: ₹${deletedAmount}`);
+            }
+        }
+
+        // Toggle Chart View mode
+        function switchChart(viewType) {
+            state.activeChartView = viewType;
+            saveToStorage();
+            
+            const btnDonut = document.getElementById('btn-chart-donut');
+            const btnBar = document.getElementById('btn-chart-bar');
+
+            if (viewType === 'donut') {
+                btnDonut.className = "px-3 py-1 rounded font-bold text-xs bg-zinc-800 text-white transition-colors";
+                btnBar.className = "px-3 py-1 rounded font-bold text-xs text-zinc-400 hover:text-white transition-colors";
+                document.getElementById('donut-chart-view').classList.remove('hidden');
+                document.getElementById('bar-chart-view').classList.add('hidden');
+            } else {
+                btnBar.className = "px-3 py-1 rounded font-bold text-xs bg-zinc-800 text-white transition-colors";
+                btnDonut.className = "px-3 py-1 rounded font-bold text-xs text-zinc-400 hover:text-white transition-colors";
+                document.getElementById('bar-chart-view').classList.remove('hidden');
+                document.getElementById('donut-chart-view').classList.add('hidden');
+            }
+            renderCharts();
+        }
+
+        // Recalibrate budget parameters
+        function openBudgetModal() {
+            document.getElementById('budget-input').value = state.budget;
+            document.getElementById('budget-modal').classList.remove('hidden');
+        }
+
+        function closeBudgetModal() {
+            document.getElementById('budget-modal').classList.add('hidden');
+        }
+
+        function saveBudget() {
+            const val = parseFloat(document.getElementById('budget-input').value);
+            if (!val || val < 100) {
+                showToast("Err: Budget parameter too small!");
+                return;
+            }
+            state.budget = val;
+            saveToStorage();
+            closeBudgetModal();
+            render();
+            showToast(`Console limit re-calibrated: ₹${val}`);
+        }
+
+        // Allocation Custom Category Creation
+        function openCategoryModal() {
+            document.getElementById('cat-name-input').value = '';
+            document.getElementById('cat-emoji-input').value = '📂';
+            document.getElementById('category-modal').classList.remove('hidden');
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('category-modal').classList.add('hidden');
+        }
+
+        function selectModalEmoji(emoji) {
+            document.getElementById('cat-emoji-input').value = emoji;
+        }
+
+        function saveCategory() {
+            const name = document.getElementById('cat-name-input').value.trim();
+            const emoji = document.getElementById('cat-emoji-input').value.trim() || '📂';
+
+            if (!name) {
+                showToast("Err: Empty category label!");
+                return;
+            }
+
+            const newId = name.toLowerCase().replace(/[^a-z0-9]/g, '-') + '-' + Date.now();
+            const color = SOLID_PALETTE[state.categories.length % SOLID_PALETTE.length];
+
+            state.categories.push({ id: newId, name, emoji, color });
+            saveToStorage();
+            closeCategoryModal();
+            updateCategoryOptions();
+            document.getElementById('exp-category').value = newId;
+            showToast(`Allocated pool: ${emoji} ${name}`);
+            render();
+        }
+
+        // Metric Aggregator Engine
+        function aggregateMetrics() {
+            const aggregates = {};
+            state.categories.forEach(c => {
+                aggregates[c.id] = { ...c, total: 0, count: 0 };
+            });
+
+            let grandTotal = 0;
+            state.expenses.forEach(e => {
+                grandTotal += e.amount;
+                if (aggregates[e.categoryId]) {
+                    aggregates[e.categoryId].total += e.amount;
+                    aggregates[e.categoryId].count++;
+                } else {
+                    // Fallback block mapping
+                    const otherField = state.categories.find(x => x.id === 'others') || state.categories[0];
+                    if (otherField && aggregates[otherField.id]) {
+                        aggregates[otherField.id].total += e.amount;
+                        aggregates[otherField.id].count++;
+                    }
+                }
+            });
+
+            const nonZeroPools = Object.values(aggregates).filter(a => a.total > 0);
+            nonZeroPools.sort((a, b) => b.total - a.total);
+
+            return {
+                nonZeroPools,
+                grandTotal
+            };
+        }
+
+        // MASTER RENDER BLOCK
+        function render() {
+            updateCategoryOptions();
+            const { nonZeroPools, grandTotal } = aggregateMetrics();
+
+            // 1. STATS OVERLAYS
+            document.getElementById('stat-total').innerText = "₹" + grandTotal.toLocaleString('en-IN');
+            document.getElementById('stat-count').innerText = `${state.expenses.length} item${state.expenses.length === 1 ? '' : 's'} registered`;
+            document.getElementById('stat-budget').innerText = "₹" + state.budget.toLocaleString('en-IN');
+
+            // LED progress updates
+            const budgetProgressRatio = Math.min(100, (grandTotal / state.budget) * 100);
+            const progressBar = document.getElementById('budget-progress');
+            progressBar.style.width = `${budgetProgressRatio}%`;
+
+            // Skeuomorphic power LED glowing alerts
+            const pwrLed = document.getElementById('power-led');
+            if (budgetProgressRatio >= 100) {
+                progressBar.className = "bg-cyberPink h-full transition-all duration-500";
+                pwrLed.className = "status-led text-cyberPink bg-cyberPink animate-ping";
+            } else if (budgetProgressRatio >= 80) {
+                progressBar.className = "bg-cyberYellow h-full transition-all duration-500";
+                pwrLed.className = "status-led text-cyberYellow bg-cyberYellow";
+            } else {
+                progressBar.className = "bg-cyberCyan h-full transition-all duration-500";
+                pwrLed.className = "status-led text-cyberGreen bg-cyberGreen";
+            }
+
+            // Top Money Leaking Category
+            const leakLabel = document.getElementById('stat-top-leak');
+            const leakDesc = document.getElementById('stat-top-leak-desc');
+            if (nonZeroPools.length > 0) {
+                const worstPool = nonZeroPools[0];
+                const worstRatio = ((worstPool.total / grandTotal) * 100).toFixed(0);
+                leakLabel.innerText = `${worstPool.emoji} ${worstPool.name}`;
+                leakDesc.innerText = `Saps ${worstRatio}% of income (₹${worstPool.total.toLocaleString('en-IN')})`;
+            } else {
+                leakLabel.innerText = "No Leaks";
+                leakDesc.innerText = "Registry empty";
+            }
+
+            // Daily velocity calculations
+            const dailyBurnEl = document.getElementById('stat-daily');
+            if (state.expenses.length > 0) {
+                const datesInMs = state.expenses.map(e => new Date(e.date).getTime());
+                const daySpread = Math.ceil((Math.max(...datesInMs) - Math.min(...datesInMs)) / (1000 * 60 * 60 * 24)) || 1;
+                const dailyBurn = Math.round(grandTotal / daySpread);
+                dailyBurnEl.innerText = `₹${dailyBurn.toLocaleString('en-IN')} / d`;
+            } else {
+                dailyBurnEl.innerText = "₹0 / d";
+            }
+
+            // 2. RENDER THE CHARTS SECTION
+            renderCharts();
+
+            // 3. DIARY NOTEBOOK RENDERING (CHARCOAL SHEET)
+            const searchQuery = document.getElementById('search-diary').value.toLowerCase().trim();
+            const filterCatVal = document.getElementById('filter-category').value;
+            const sortMode = document.getElementById('sort-diary').value;
+
+            let records = [...state.expenses];
+
+            if (filterCatVal !== "ALL") {
+                records = records.filter(r => r.categoryId === filterCatVal);
+            }
+
+            if (searchQuery) {
+                records = records.filter(r => {
+                    const matchCatObj = state.categories.find(c => c.id === r.categoryId);
+                    const catLabel = matchCatObj ? matchCatObj.name.toLowerCase() : '';
+                    return r.description.toLowerCase().includes(searchQuery) || catLabel.includes(searchQuery);
+                });
+            }
+
+            // Applying sorting algorithms
+            if (sortMode === "date-desc") {
+                records.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (sortMode === "date-asc") {
+                records.sort((a, b) => new Date(a.date) - new Date(b.date));
+            } else if (sortMode === "amount-desc") {
+                records.sort((a, b) => b.amount - a.amount);
+            } else if (sortMode === "amount-asc") {
+                records.sort((a, b) => a.amount - b.amount);
+            }
+
+            const filteredSum = records.reduce((s, r) => s + r.amount, 0);
+            document.getElementById('filtered-count').innerText = records.length;
+            document.getElementById('total-count').innerText = state.expenses.length;
+            document.getElementById('filtered-sum').innerText = "₹" + filteredSum.toLocaleString('en-IN');
+
+            const diaryListContainer = document.getElementById('diary-list');
+
+            if (records.length === 0) {
+                diaryListContainer.innerHTML = `
+                    <div class="p-8 text-center border-2 border-dashed border-zinc-800 text-zinc-500 font-bold font-mono text-xs">
+                        📡 OUT OF TARGET SEARCH SIGNALS
+                    </div>`;
+            } else {
+                let listHTML = '';
+                records.forEach(item => {
+                    const pool = state.categories.find(c => c.id === item.categoryId) || { name: 'Others', emoji: '🧩', color: '#ff6b00' };
+                    const itemDate = new Date(item.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+
+                    listHTML += `
+                        <div class="flex justify-between items-center py-2 border-b border-zinc-800/60 pl-14 hover:bg-zinc-800/10 group transition-colors">
+                            <div class="min-w-0 flex-1 pr-3">
+                                <div class="flex items-center gap-2 mb-0.5 flex-wrap">
+                                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md border text-zinc-300 font-sans tracking-wide uppercase" style="border-color: ${pool.color}; background-color: rgba(0,0,0,0.5)">
+                                        ${pool.emoji} ${pool.name}
+                                    </span>
+                                    <span class="text-[10px] font-mono text-zinc-500">${itemDate}</span>
+                                </div>
+                                <p class="text-zinc-300 font-hand text-xl tracking-wide leading-tight truncate">${item.description}</p>
+                            </div>
+                            
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg font-extrabold font-mono text-white whitespace-nowrap">
+                                    ₹${item.amount.toLocaleString('en-IN')}
+                                </span>
+                                <button onclick="deleteExpense('${item.id}')" 
+                                    class="text-xs bg-zinc-900 border border-zinc-800 text-cyberPink hover:bg-cyberPink hover:text-black p-1 rounded-md transition-colors"
+                                    title="Erase transaction">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                diaryListContainer.innerHTML = listHTML;
+            }
+        }
+
+        // SVG CHART RENDERING PIPELINE
+        function renderCharts() {
+            const { nonZeroPools, grandTotal } = aggregateMetrics();
+            const emptyStage = document.getElementById('chart-empty-state');
+            const donutWrapper = document.getElementById('svg-donut-wrapper');
+            const donutLegend = document.getElementById('donut-legend');
+            const barWrapper = document.getElementById('svg-bar-wrapper');
+            const barLabels = document.getElementById('bar-labels');
+
+            if (grandTotal === 0 || nonZeroPools.length === 0) {
+                emptyStage.classList.remove('hidden');
+                return;
+            } else {
+                emptyStage.classList.add('hidden');
+            }
+
+            if (state.activeChartView === 'donut') {
+                // --- DONUT DRAW LOGIC (SVG CIRCLE PERCENT MATH) ---
+                let accumulatedOffset = 0;
+                let slicesHTML = '';
+                
+                nonZeroPools.forEach(p => {
+                    const fraction = p.total / grandTotal;
+                    const strokeDash = `${fraction * 100} ${100 - (fraction * 100)}`;
+                    const strokeOffset = 100 - accumulatedOffset + 25; // Align rotation at top 12-o'clock
+                    accumulatedOffset += fraction * 100;
+
+                    slicesHTML += `
+                        <circle class="transition-all duration-500 ease-out" cx="21" cy="21" r="15.91549430918954" 
+                            fill="transparent" 
+                            stroke="${p.color}" 
+                            stroke-width="5" 
+                            stroke-dasharray="${strokeDash}" 
+                            stroke-dashoffset="${strokeOffset}"
+                            style="transform-origin: center;">
+                        </circle>
+                    `;
+                });
+
+                donutWrapper.innerHTML = `
+                    <svg viewBox="0 0 42 42" class="w-full h-full transform scale-100 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                        <!-- Dark Hole -->
+                        <circle cx="21" cy="21" r="15.91549430918954" fill="#040609" stroke="#1f242e" stroke-width="0.5"></circle>
+                        <!-- Dynamic Slices -->
+                        ${slicesHTML}
+                        <!-- Internal Core -->
+                        <circle cx="21" cy="21" r="10.5" fill="#0b0e14" stroke="#1f242e" stroke-width="0.5"></circle>
+                        <text x="50%" y="45%" text-anchor="middle" font-weight="900" font-family="Space Grotesk" fill="#8892b0" font-size="2.5" alignment-baseline="middle">SUM</text>
+                        <text x="50%" y="58%" text-anchor="middle" font-weight="900" font-family="Share Tech Mono" fill="#00ff66" font-size="3.2" alignment-baseline="middle">₹${compressMetric(grandTotal)}</text>
+                    </svg>
+                `;
+
+                // Build Legends
+                let legendHTML = '';
+                nonZeroPools.forEach(p => {
+                    const ratio = ((p.total / grandTotal) * 100).toFixed(0);
+                    legendHTML += `
+                        <div class="flex items-center justify-between p-2 bg-black/40 border border-zinc-800 rounded-lg hover:border-zinc-700 transition-colors">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-3 h-3 block rounded-sm shadow-sm" style="background-color: ${p.color}"></span>
+                                <span class="font-bold text-xs text-zinc-300 truncate">${p.emoji} ${p.name}</span>
+                            </div>
+                            <div class="text-right font-mono font-bold text-xs pl-2 whitespace-nowrap">
+                                <span class="text-white">₹${p.total.toLocaleString('en-IN')}</span>
+                                <span class="text-zinc-500 ml-1">(${ratio}%)</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                donutLegend.innerHTML = legendHTML;
+
+            } else {
+                // --- BAR GRAPHS LOGIC ---
+                const maximumValue = Math.max(...nonZeroPools.map(x => x.total));
+                let barHTML = '';
+                let labelsHTML = '';
+
+                nonZeroPools.forEach(p => {
+                    const relativeHeight = (p.total / maximumValue) * 100;
+                    barHTML += `
+                        <div class="flex-1 flex flex-col items-center h-full justify-end group relative">
+                            <!-- Tactical interactive bubble -->
+                            <div class="absolute -top-7 bg-zinc-900 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-zinc-700 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-30">
+                                ₹${p.total.toLocaleString('en-IN')}
+                            </div>
+                            <!-- Bar Cylindrical Frame -->
+                            <div class="w-full rounded-t-md hover:brightness-110 transition-all cursor-pointer relative" 
+                                style="height: ${Math.max(6, relativeHeight)}%; background: linear-gradient(to top, ${p.color}aa 0%, ${p.color} 100%); border: 1px solid ${p.color}; box-shadow: 0 4px 10px rgba(0,0,0,0.5)">
+                            </div>
+                        </div>
+                    `;
+
+                    labelsHTML += `
+                        <div class="flex-1 text-center font-extrabold truncate px-0.5" title="${p.name}">
+                            <div class="text-sm">${p.emoji}</div>
+                            <div class="hidden sm:block text-[8px] tracking-tighter text-zinc-500">${p.name.toUpperCase()}</div>
+                        </div>
+                    `;
+                });
+
+                barWrapper.innerHTML = barHTML;
+                barLabels.innerHTML = labelsHTML;
+            }
+        }
+
+        // Fast shorthand conversion helper
+        function compressMetric(v) {
+            if (v >= 10000000) return (v / 10000000).toFixed(1) + 'Cr';
+            if (v >= 100000) return (v / 100000).toFixed(1) + 'L';
+            if (v >= 1000) return (v / 1000).toFixed(1) + 'k';
+            return v;
+        }
+
+        // CSV Exporter
+        function exportToCSV() {
+            if (state.expenses.length === 0) {
+                showToast("Err: No data recorded to export.");
+                return;
+            }
+            let dataString = "data:text/csv;charset=utf-8,Date,Category,Amount(INR),Description\n";
+            state.expenses.forEach(e => {
+                const categoryObj = state.categories.find(c => c.id === e.categoryId) || { name: 'Others' };
+                const safeDesc = e.description.replace(/"/g, '""');
+                dataString += `"${e.date}","${categoryObj.name}",${e.amount},"${safeDesc}"\n`;
+            });
+            const encoded = encodeURI(dataString);
+            const anchor = document.createElement("a");
+            anchor.setAttribute("href", encoded);
+            anchor.setAttribute("download", `Pocket_Ledger_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(anchor);
+            anchor.click();
+            document.body.removeChild(anchor);
+            showToast("System: Exported file down-link activated.");
+        }
+
+        // JSON Importer
+        function triggerImport() {
+            document.getElementById('import-file').click();
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && (Array.isArray(parsed.expenses) || Array.isArray(parsed))) {
+                        if (Array.isArray(parsed)) {
+                            state.expenses = parsed;
+                        } else {
+                            if (parsed.expenses) state.expenses = parsed.expenses;
+                            if (parsed.categories) state.categories = parsed.categories;
+                            if (parsed.budget) state.budget = parsed.budget;
+                        }
+                        saveToStorage();
+                        render();
+                        showToast("System restored: Memory blocks mapped.");
+                    } else {
+                        showToast("Fault: Incorrect JSON schema mapping.");
+                    }
+                } catch (err) {
+                    showToast("Fault: Corrupted JSON system blocks.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Console reset/clean wipes
+        function clearData() {
+            if (confirm("⚠️ WIPE SYSTEM REGISTRY: Confirm absolute destruction of local database logs? This action is permanent!")) {
+                localStorage.clear();
+                state.expenses = [];
+                state.categories = [...INITIAL_CATEGORIES];
+                state.budget = 15000;
+                saveToStorage();
+                render();
+                showToast("Console registers completely cleared.");
+            }
+        }
+    </script>
+</body>
+</html>
